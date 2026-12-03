@@ -345,6 +345,37 @@ html.letter .portrait {
 }
 html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
 
+/* Other sites on this domain: a quiet line above the opening. Absolute, so it
+   scrolls away with the page and the poem keeps the whole first screen. */
+.elsewhere {
+  position: absolute;
+  top: clamp(0.5rem, 2.5svh, 1.75rem);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  letter-spacing: 0.06em;
+  animation: elsewhere-in 1400ms 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.elsewhere a {
+  color: var(--ink);
+  opacity: 0.72;
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  padding: 0.85rem 0.9rem;
+  transition: opacity 250ms ease, color 250ms ease;
+}
+.elsewhere span { color: var(--ink); opacity: 0.45; align-self: center; }
+.elsewhere a:hover,
+.elsewhere a:focus-visible { color: var(--hi); opacity: 1; text-decoration-line: underline; }
+.elsewhere a:focus-visible { outline: 1px solid currentColor; outline-offset: -0.35rem; }
+@keyframes elsewhere-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .elsewhere { animation: none; } }
+
 /* ---- Mobile editorial polish (big, bold, full-screen chapters) ---- */
 @media (max-width: 640px) {
   :root { --pad: 1.35rem; }
@@ -445,6 +476,8 @@ html.letter.at-closing .chapter {
 <body>
 
 <main class="poem" id="poem">
+
+  <nav class="elsewhere" aria-label="Elsewhere on this domain"><a href="/synaptic/">Synaptic</a><span aria-hidden="true">·</span><a href="/poster-tiler/">Poster Tiler</a></nav>
 
   <section class="chapter opening" data-composition="opening">
     <p>Here’s to the <span class="k">crazy ones</span>.</p>
