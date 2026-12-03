@@ -375,6 +375,11 @@ html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
 .elsewhere a:focus-visible { color: var(--hi); opacity: 1; text-decoration-line: underline; }
 .elsewhere a:focus-visible { outline: 1px solid currentColor; outline-offset: -0.35rem; }
 @keyframes elsewhere-in { from { opacity: 0; } }
+/* Phones: keep the whole line on one row. */
+@media (max-width: 560px) {
+  .elsewhere { flex-wrap: nowrap; font-size: 0.8rem; letter-spacing: 0.03em; }
+  .elsewhere a, .elsewhere .who { padding: 0.85rem 0.45rem; white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) { .elsewhere { animation: none; } }
 
 /* ---- Mobile editorial polish (big, bold, full-screen chapters) ---- */
