@@ -8,6 +8,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
+<script>
+(() => {
+  const r = document.documentElement;
+  if (new URLSearchParams(location.search).get('intro') !== 'curtain') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  r.classList.add('intro');
+})();
+</script>
 <link rel="preload" href="fonts/EBGaramond.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face {
@@ -124,6 +132,9 @@ html.photos .chapter p { width: auto; flex: 1 1 auto; }
 html.photos .chapter .portrait { flex: 0 1 auto; align-self: center; }
 html.photos .chapter .portrait img { max-height: 62svh; max-width: min(34vw, 26rem); }
 html.photos .opening p { max-width: 23ch; }
+/* Peek: a shorter opening so the top of the next verse shows at the fold. */
+html.photos .opening { min-height: 76svh; }
+html.photos .opening + .chapter { margin-top: -14svh; }
 html.photos .punches p { max-width: 100%; }
 html.photos .outsiders p { max-width: 15ch; margin-left: auto; }
 html.photos .rules p { max-width: 22ch; }
@@ -352,7 +363,7 @@ html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
   top: clamp(0.5rem, 2.5svh, 1.75rem);
   left: 0;
   right: 0;
-  z-index: 1;
+  z-index: 5;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -369,8 +380,23 @@ html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
   padding: 0.85rem 0.9rem;
   transition: opacity 250ms ease, color 250ms ease;
 }
-.elsewhere span { color: var(--ink); opacity: 0.45; align-self: center; }
-.elsewhere .who { opacity: 1; padding: 0.85rem 0.9rem; }
+.elsewhere .who { opacity: 1; padding: 0.85rem 0.9rem; align-self: center; }
+.more { position: relative; }
+.more summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  opacity: 0.72;
+  padding: 0.85rem 0.9rem;
+  transition: opacity 250ms ease, color 250ms ease;
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover, .more[open] summary, .more summary:focus-visible { color: var(--hi); opacity: 1; }
+.more summary:focus-visible { outline: 1px solid currentColor; outline-offset: -0.35rem; }
+.more-list { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.more-list a { padding: 0.55rem 0.9rem; }
+html.letter .more-list { background: var(--paper-mid); }
+html:not(.letter) .more-list { background: #000; }
 .elsewhere a:hover,
 .elsewhere a:focus-visible { color: var(--hi); opacity: 1; text-decoration-line: underline; }
 .elsewhere a:focus-visible { outline: 1px solid currentColor; outline-offset: -0.35rem; }
@@ -425,7 +451,7 @@ html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
   html:not(.letter) .sheet { background: #000; }
   .sheet-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; letter-spacing: 0.04em; }
   .sheet-top .who { color: var(--hi); }
-  .sheet nav { margin-top: auto; margin-bottom: auto; display: flex; flex-direction: column; align-items: flex-start; }
+  .sheet nav { margin-top: auto; margin-bottom: auto; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
   .sheet nav a {
     font-size: clamp(2.4rem, 12vw, 3.4rem);
     line-height: 1.1;
@@ -474,6 +500,8 @@ html:not(.letter) .colophon { color: rgba(221, 211, 192, 0.45); }
     max-width: 86vw !important;
   }
   html.photos .opening p { text-align: center; font-size: clamp(2.2rem, 9.2vw, 3.2rem); }
+  html.photos .opening { min-height: 74svh; }
+  html.photos .opening + .chapter { margin-top: 0; }
   html.photos .punches p { font-size: clamp(2.9rem, 12.5vw, 4.4rem) !important; line-height: 1.03 !important; }
   html.photos .outsiders p { text-align: right; font-size: clamp(2.1rem, 8.8vw, 3.1rem); }
   html.photos .rules p { text-align: left; }
@@ -538,18 +566,70 @@ html.letter .portrait {
 html.letter.at-closing .chapter {
   opacity: 0.25;
 }
+
+/* ---- Intro door -----------------------------------------------------------
+   Every visit: the portfolio shows for a beat, then slides up and away so the
+   poem is underneath. Parked: only runs with ?intro=curtain. Skipped for reduced motion. Without JS the
+   door never shows. Any wheel, touch or key lifts it at once. */
+.curtain, .cue { display: none; }
+html.intro .curtain {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #f2f1ec;
+  color: #111;
+  transform: translateY(0);
+  transition: transform 950ms cubic-bezier(0.77, 0, 0.175, 1), box-shadow 950ms ease;
+  will-change: transform;
+  text-decoration: none;
+}
+html.intro .curtain img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+html.intro .curtain .open {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(1.25rem, 4svh, 2.5rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  letter-spacing: 0.04em;
+  background: #f2f1ec;
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid #111;
+}
+html.intro .curtain[hidden] { display: none; }
+html.intro .curtain:focus-visible { outline: 2px solid #111; outline-offset: -6px; }
+html.intro.lifted .curtain { transform: translateY(-102%); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); pointer-events: none; }
+html.intro.lifted-fast .curtain { transition-duration: 380ms; }
+html.intro:not(.lifted) .elsewhere,
+html.intro:not(.lifted) .bar { animation: none; opacity: 0; }
+html.intro .cue {
+  display: block;
+  position: fixed;
+  left: 0; right: 0;
+  bottom: clamp(1.25rem, 4svh, 2.5rem);
+  z-index: 2;
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms ease;
+}
+html.intro .cue.show { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .curtain, .cue { display: none !important; } }
 </style>
 </head>
 <body>
 
 <main class="poem" id="poem">
 
-  <nav class="elsewhere" aria-label="Joel Manuel"><span class="who">Joel Manuel</span><span aria-hidden="true">·</span><a href="/synaptic/">Synaptic</a><span aria-hidden="true">·</span><a href="/poster-tiler/">Poster Tiler</a><span aria-hidden="true">·</span><a href="/portfolio/">Portfolio</a></nav>
+  <nav class="elsewhere" aria-label="Joel Manuel"><span class="who">Joel Manuel</span><a href="/portfolio/">Portfolio</a><a href="https://github.com/windowsrefundday" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/joel-manuel-372265268" target="_blank" rel="noopener noreferrer">LinkedIn</a><details class="more"><summary>More</summary><div class="more-list"><a href="/synaptic/">Synaptic</a><a href="/poster-tiler/">Poster Tiler</a></div></details></nav>
 
   <div class="bar"><span class="who">Joel Manuel</span><button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" aria-expanded="false">Menu</button></div>
   <dialog class="sheet" id="sheet" aria-label="Joel Manuel">
     <div class="sheet-top"><span class="who">Joel Manuel</span><button type="button" class="menu-btn" id="menu-close">Close</button></div>
-    <nav aria-label="Elsewhere on this domain"><a href="/synaptic/">Synaptic.</a><a href="/poster-tiler/">Poster Tiler.</a><a href="/portfolio/">Portfolio.</a></nav>
+    <nav aria-label="Elsewhere on this domain"><a href="/portfolio/">Portfolio.</a><a href="https://github.com/windowsrefundday" target="_blank" rel="noopener noreferrer">GitHub.</a><a href="https://www.linkedin.com/in/joel-manuel-372265268" target="_blank" rel="noopener noreferrer">LinkedIn.</a><a href="/synaptic/">Synaptic.</a><a href="/poster-tiler/">Poster Tiler.</a></nav>
   </dialog>
 
   <section class="chapter opening" data-composition="opening">
@@ -604,6 +684,15 @@ html.letter.at-closing .chapter {
 
 </main>
 
+<a class="curtain" id="curtain" href="/portfolio/" aria-label="Open Joel Manuel's portfolio">
+  <picture>
+    <source media="(max-width: 560px)" srcset="assets/intro/portfolio-tall.jpg">
+    <img src="assets/intro/portfolio-wide.jpg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+  </picture>
+  <span class="open">Open portfolio</span>
+</a>
+<div class="cue" id="cue" aria-hidden="true">Scroll.</div>
+
 
 <script>
 (() => {
@@ -626,6 +715,11 @@ html.letter.at-closing .chapter {
 </script>
 <script>
 (() => {
+  const more = document.querySelector(".more");
+  if (more) {
+    document.addEventListener("click", (e) => { if (!more.contains(e.target)) more.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") more.open = false; });
+  }
   const sheet = document.getElementById("sheet"), open = document.getElementById("menu-open");
   if (!sheet || !sheet.showModal) return;
   open.addEventListener("click", () => { sheet.showModal(); open.setAttribute("aria-expanded", "true"); });
@@ -633,5 +727,75 @@ html.letter.at-closing .chapter {
   sheet.addEventListener("close", () => { open.setAttribute("aria-expanded", "false"); open.focus(); });
 })();
 </script>
+<script>
+(() => {
+  const root = document.documentElement, curtain = document.getElementById("curtain"), cue = document.getElementById("cue");
+  if (!curtain || !root.classList.contains("intro")) return;
+  let lifted = false, touched = false;
+  const HOLD = 1700;
+  function lift(fast) {
+    if (lifted) return;
+    lifted = true;
+    clearTimeout(hold);
+    if (fast) root.classList.add("lifted-fast");
+    root.classList.add("lifted");
+    curtain.setAttribute("inert", "");
+    setTimeout(() => { curtain.hidden = true; }, fast ? 500 : 1100);
+    setTimeout(() => { if (scrollY < 8) cue.classList.add("show"); }, fast ? 900 : 1900);
+    setTimeout(nudge, 9000);
+  }
+  function nudge() {
+    if (touched || scrollY > 0) return;
+    scrollBy({ top: 36, behavior: "smooth" });
+    setTimeout(() => { if (!touched) scrollTo({ top: 0, behavior: "smooth" }); }, 800);
+  }
+  let hold = setTimeout(() => lift(false), 3500);
+  const img = curtain.querySelector("img");
+  (img && img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+    if (!lifted) { clearTimeout(hold); hold = setTimeout(() => lift(false), HOLD); }
+  });
+  const skip = () => { touched = true; lift(true); };
+  for (const ev of ["wheel", "touchstart", "keydown"]) addEventListener(ev, skip, { passive: true, once: true });
+  addEventListener("wheel", () => { touched = true; }, { passive: true });
+  addEventListener("touchstart", () => { touched = true; }, { passive: true });
+  addEventListener("keydown", () => { touched = true; }, { passive: true });
+  addEventListener("scroll", () => { if (scrollY > 8) cue.classList.remove("show"); }, { passive: true });
+})();
+</script>
+<script>
+(() => {
+  /* Scroll preview: the page scrolls itself a little way down (40% of the
+     screen), then back up, so a visitor sees there is more. Any input stops it at once.
+     Off with ?intro=0, for reduced motion, and when ?intro=curtain is used. */
+  const q = new URLSearchParams(location.search).get('intro');
+  if (q === '0' || q === 'curtain') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let stop = false;
+  const halt = () => { stop = true; };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, halt, { passive: true, once: true });
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const glide = (from, to, ms) => new Promise((done) => {
+    const t0 = performance.now();
+    const step = (now) => {
+      if (stop) return done(false);
+      const t = Math.min(1, (now - t0) / ms);
+      scrollTo(0, from + (to - from) * ease(t));
+      t < 1 ? requestAnimationFrame(step) : done(true);
+    };
+    requestAnimationFrame(step);
+  });
+  const run = async () => {
+    await new Promise((r) => setTimeout(r, 700));
+    if (stop || scrollY > 0) return;
+    const half = Math.round(innerHeight * 0.2);
+    if (await glide(0, half, 650) && !stop) {
+      await new Promise((r) => setTimeout(r, 120));
+      if (!stop) await glide(half, 0, 480);
+    }
+  };
+  document.readyState === 'complete' ? run() : addEventListener('load', run, { once: true });
+})();
+</script>
+<script data-goatcounter="https://joelmanuel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
