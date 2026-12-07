@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A September–December 2026 timeline.">
+<title>Vihaan Crack Timeline — 2026</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f8f5;
+    --ink: #181a17;
+    --muted: #5d6058;
+    --line: #d9dbd3;
+    --accent: #34532b;
+    --tint: #e8eee1;
+    --gutter: clamp(1.25rem, 5vw, 5.5rem);
+    --sans: 'Adwaita Sans', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 var(--sans); }
+  .layout { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); min-height: 100svh; }
+  .cover {
+    position: sticky; top: 0; align-self: start; min-height: 100svh;
+    padding: clamp(1.5rem, 5vh, 3.75rem) var(--gutter) clamp(1.25rem, 4vh, 3rem);
+    display: flex; flex-direction: column; gap: clamp(1.5rem, 5vh, 4rem);
+  }
+  .meta, .date, .month-number, .status, .index a {
+    font: 500 .72rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+  }
+  .masthead { display: flex; justify-content: space-between; align-items: center; gap: .75rem; color: var(--muted); }
+  .masthead span:first-child { color: var(--ink); }
+  .intro { margin-block: auto; }
+  h1 { margin: 0; font-size: clamp(2.65rem, 5.6vw, 7.75rem); font-weight: 620; letter-spacing: -.078em; line-height: .92; }
+  h1 span { display: block; }
+  h1 span:last-child { color: var(--muted); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .skip { position: fixed; z-index: 5; inset: .75rem auto auto .75rem; padding: .75rem; background: var(--paper); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .milestone { display: block; border-top: 1px solid var(--line); padding-top: 1rem; text-decoration: none; color: var(--accent); }
+  .milestone-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+  .arrow { font: 1.2rem/1 var(--sans); transition: transform .18s ease; }
+  .milestone:hover .arrow { transform: translate(3px, -3px); }
+  .milestone-title { display: block; margin-top: .35rem; font-size: clamp(2rem, 3.8vw, 5rem); font-weight: 610; line-height: 1.04; letter-spacing: -.065em; }
+  .milestone-note { display: block; color: var(--muted); margin-top: .4rem; font-size: .9rem; }
+  .chronicle { min-width: 0; border-left: 1px solid var(--line); background: #fff; }
+  .index { padding-inline: var(--gutter); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .index a { min-height: 3.65rem; display: grid; place-items: center; text-decoration: none; color: var(--muted); }
+  .index a:hover { text-decoration: underline; text-underline-offset: .35em; color: var(--ink); }
+  .index a:focus-visible { outline-offset: -3px; }
+  .months { padding: clamp(1.9rem, 5vh, 4rem) var(--gutter) clamp(2rem, 7vh, 5rem); }
+  .month { scroll-margin-top: 1.25rem; }
+  .month + .month { margin-top: clamp(1.9rem, 5vh, 3.85rem); }
+  .month-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--ink); }
+  h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 3.15rem); letter-spacing: -.06em; font-weight: 610; line-height: 1.08; }
+  .month-number, .date { color: var(--muted); }
+  ol { padding: 0; margin: 0; list-style: none; }
+  .event { display: grid; grid-template-columns: 1.1rem 6.6rem minmax(0, 1fr); gap: .9rem; padding: .74rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1.25rem; }
+  .icon { display: block; width: 1.1rem; height: 1.1rem; margin-top: .15rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+  .now .icon, .highlight .icon { color: var(--accent); }
+  .now .icon { transform: translateX(.2rem); }
+  .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .date { padding-top: .25rem; }
+  .event-title { font-weight: 560; }
+  .detail { display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem; }
+  .now { background: var(--tint); }
+
+  .now .date, .now .event-title, .highlight .event-title, .highlight .date { color: var(--accent); }
+  .planned { border-bottom-style: dashed; }
+  .highlight { padding-block: 1rem; }
+  .highlight .event-title { font-size: 1.32rem; letter-spacing: -.036em; }
+  .event:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .epilogue { display: grid; grid-template-columns: 1.1rem 1fr auto; gap: .9rem; align-items: center; padding-top: 1rem; color: var(--muted); }
+  .epilogue .icon { margin: 0; }
+  .epilogue span:first-of-type { color: var(--ink); }
+  @media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
+    .intro { animation: arrive .48s ease-out both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 780px), (max-height: 560px) {
+    .layout { display: block; }
+    .cover { position: static; min-height: auto; gap: 2rem; }
+    h1 { font-size: clamp(2.8rem, 11vw, 5.5rem); }
+    .chronicle { border-top: 1px solid var(--line); border-left: 0; }
+    .index a { min-height: 3rem; }
+  }
+  @media (max-width: 420px) {
+    .event { grid-template-columns: 1.1rem 4.85rem minmax(0, 1fr); gap: .55rem; }
+    .date { font-size: .66rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-add" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M19 7v6m-3-3h6"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 8h18M7 3l3 5m4-5 3 5m-7 3 5 3-5 3z"/></symbol>
+  <symbol id="i-football" viewBox="0 0 24 24"><path d="M3 21C1 10 10 1 21 3c2 11-7 20-18 18ZM9 15l6-6m-6 2 4 4m-2-6 4 4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4.5 13A5 5 0 0 1 12 6.5 5 5 0 0 1 19.5 13Z"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M12 20 4.5 13A5 5 0 0 1 12 6.5 5 5 0 0 1 19.5 13L12 20Zm0-13.5-2 4 4 2-3 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 6h4m-3 12h2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 5v11H9l-6 4V5zM7 9h10m-10 3h7"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><path d="M7 18h3a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h10m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 15A8 8 0 0 1 9 4.5 8.5 8.5 0 1 0 19.5 15ZM18 3v6m-3-3h6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6m-3-3v6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0Z"/><circle cx="12" cy="9" r="2.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="m15.5 10 6-4v12l-6-4"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 21h8m-7 0V12h6v9m-3-9v-2m0 0a2.5 2.5 0 0 1-2.5-2.5C9.5 6 12 3 12 3s2.5 3 2.5 4.5A2.5 2.5 0 0 1 12 10Z"/></symbol>
+</svg>
+<a class="skip" href="#timeline">Skip to timeline</a>
+<div class="layout">
+  <header class="cover">
+    <div class="masthead meta"><span>Sep–Dec</span><span>2026</span></div>
+    <div class="intro"><h1><span>Vihaan Crack</span> <span>Timeline</span></h1></div>
+    <a class="milestone" href="#dec-30">
+      <span class="milestone-top meta"><time datetime="2026-12-30">December 30</time><span class="arrow" aria-hidden="true">↗</span></span>
+      <span class="milestone-title">The Big Day</span>
+      <span class="milestone-note">The planned culmination</span>
+    </a>
+  </header>
+  <main class="chronicle" id="timeline" tabindex="-1" aria-label="Timeline events">
+    <nav class="index" aria-label="Jump to a month">
+      <a href="#september" aria-label="September">Sep</a><a href="#october" aria-label="October">Oct</a><a href="#november" aria-label="November">Nov</a><a href="#december" aria-label="December">Dec</a>
+    </nav>
+    <div class="months">
+      <section class="month" id="september" aria-labelledby="sep-title" tabindex="-1">
+        <header class="month-head"><h2 id="sep-title">September</h2><span class="month-number" aria-hidden="true">09</span></header>
+        <ol role="list">
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-add"/></svg><time class="date" datetime="2026-09-04">Sep 04</time><div><span class="event-title">First interaction with Lalia</span><span class="detail">I added Lalia on Snapchat after Charith introduced us.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reel"/></svg><time class="date" datetime="2026-09-05">Sep 05</time><div class="event-title">First Instagram reel</div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-football"/></svg><time class="date" datetime="2026-09-18">Sep 18</time><div><span class="event-title">First time meeting in person</span><span class="detail">We met at a Panther Creek football game.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-music"/></svg><span class="date">Late Sep</span><div><span class="event-title">Lovey-dovey TikToks</span><span class="detail">Things got romantic soon after, and we started sending each other TikToks.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="date">End of Sep</span><div class="event-title">First “I love you”</div></li>
+        </ol>
+      </section>
+      <section class="month" id="october" aria-labelledby="oct-title" tabindex="-1">
+        <header class="month-head"><h2 id="oct-title">October</h2><span class="month-number" aria-hidden="true">10</span></header>
+        <ol role="list">
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-break"/></svg><time class="date" datetime="2026-10-16">Oct 16</time><div><span class="event-title">I cheated on Lalia</span><span class="detail">It was with Karthika.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><time class="date" datetime="2026-10-17">Oct 17</time><div><span class="event-title">Number exchange at Garba</span><span class="detail">A girl asked for my number. I took hers and considered setting up a two-man.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><time class="date" datetime="2026-10-20">Oct 20</time><div><span class="event-title">Started talking to Ashrita</span><span class="detail">She snapped me first, and we started talking.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"/></svg><time class="date" datetime="2026-10-25">Oct 25</time><div><span class="event-title">Off-campus plans</span><span class="detail">Ashrita agreed to go off campus, but we never did.</span></div></li>
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><time class="date" datetime="2026-10-31">Oct 31</time><div><span class="event-title">Separate Halloween plans</span><span class="detail">Lalia went to the mosque while I went to a Halloween party.</span></div></li>
+        </ol>
+      </section>
+      <section class="month" id="november" aria-labelledby="nov-title" tabindex="-1">
+        <header class="month-head"><h2 id="nov-title">November</h2><span class="month-number" aria-hidden="true">11</span></header>
+        <ol role="list">
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ticket"/></svg><time class="date" datetime="2026-11-13">Nov 13</time><div><span class="event-title">Movie theater date</span><span class="detail">We met up at the theater and kissed.</span></div></li>
+        </ol>
+      </section>
+      <section class="month" id="december" aria-labelledby="dec-title" tabindex="-1">
+        <header class="month-head"><h2 id="dec-title">December</h2><span class="month-number" aria-hidden="true">12</span></header>
+        <ol role="list">
+          <li class="event"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><time class="date" datetime="2026-12-05">Dec 05</time><div><span class="event-title">Talked about the next hangout</span><span class="detail">We talked about getting more intimate next time.</span></div></li>
+          <li class="event now"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><time class="date" datetime="2026-12-07">Dec 07</time><div class="event-title">We are here</div></li>
+          <li class="event planned highlight" id="dec-30" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><time class="date" datetime="2026-12-30">Dec 30</time><div><span class="event-title">The Big Day</span><span class="detail">The planned culmination.</span></div></li>
+          <li class="event planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-video"/></svg><time class="date" datetime="2026-12-31T23:59">Dec 31<br>11:59 PM</time><div><span class="event-title">FaceTime countdown</span><span class="detail">The plan: count down together, then say “I’m breaking up with you” as the clock strikes midnight.</span></div></li>
+        </ol>
+      </section>
+      <footer class="epilogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-candle"/></svg><span class="meta">Funeral</span><span class="meta">TBA</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>
