@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hemchand</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f3efe6;
+    --gap: clamp(1.25rem, 3.5vw, 3rem);
+    --pad: clamp(1rem, 4vw, 4.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); }
+  body {
+    min-height: 100svh;
+    padding: var(--pad);
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #fffdf6 0%, rgba(255,253,246,0) 60%),
+      var(--paper);
+  }
+  .gallery {
+    width: 100%;
+    max-width: 96rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--gap);
+  }
+  .plate {
+    display: block; flex: 0 1 calc((100% - 2 * var(--gap)) / 3); max-width: 27rem;
+    padding: 0; border: 0; background: none; cursor: zoom-in;
+    position: relative; -webkit-tap-highlight-color: transparent;
+  }
+  .plate::before {
+    content: ''; position: absolute; inset: -1px;
+    border: 1px solid rgba(23,22,15,.14); pointer-events: none; z-index: 1;
+  }
+  .plate img {
+    display: block; width: 100%; height: auto;
+    box-shadow: 0 2px 3px rgba(23,22,15,.06), 0 18px 40px -22px rgba(23,22,15,.45);
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .plate:hover img, .plate:focus-visible img {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 6px rgba(23,22,15,.08), 0 30px 60px -26px rgba(23,22,15,.5);
+  }
+  .plate:focus-visible { outline: 2px solid #17160f; outline-offset: .5rem; }
+
+  dialog#lb {
+    width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0;
+    border: 0; background: #0b0b0a; overflow: hidden;
+  }
+  dialog#lb::backdrop { background: #0b0b0a; }
+  #lb .stage {
+    position: relative; height: 100%; display: grid; place-items: center;
+    padding: clamp(1rem, 4vh, 2.5rem) clamp(3.25rem, 8vw, 7rem);
+  }
+  #lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 40px 120px -40px #000; }
+  #lb button {
+    position: absolute; border: 1px solid rgba(242,239,230,.28); background: rgba(242,239,230,.04);
+    color: #f2efe6; width: 2.9rem; height: 2.9rem; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font-size: 1.35rem; line-height: 1;
+  }
+  #lb button:hover { background: rgba(242,239,230,.14); }
+  #lb button:focus-visible { outline: 2px solid #f2efe6; outline-offset: 3px; }
+  .lb-prev { left: clamp(.5rem, 2vw, 1.75rem); top: 50%; transform: translateY(-50%); }
+  .lb-next { right: clamp(.5rem, 2vw, 1.75rem); top: 50%; transform: translateY(-50%); }
+  .lb-close { right: clamp(.5rem, 2vw, 1.75rem); top: clamp(.5rem, 2vh, 1.25rem); }
+  @media (prefers-reduced-motion: reduce) {
+    .plate img { transition: none; }
+    .plate:hover img { transform: none; }
+  }
+  @media (max-width: 62rem) { .plate { flex-basis: calc((100% - var(--gap)) / 2); } }
+  @media (max-width: 30rem) { .plate { flex-basis: 100%; max-width: 24rem; } }
+</style>
+</head>
+<body>
+<main class="gallery">
+  <button class="plate" type="button" data-index="0" aria-label="Open image one"><img src="img/plate-1.webp" width="1170" height="2532" alt="Frame one"></button>
+  <button class="plate" type="button" data-index="1" aria-label="Open image two"><img src="img/plate-2.webp" width="1170" height="2532" alt="Frame two"></button>
+  <button class="plate" type="button" data-index="2" aria-label="Open image three"><img src="img/plate-3.webp" width="1170" height="2532" alt="Frame three"></button>
+  <button class="plate" type="button" data-index="3" aria-label="Open image four"><img src="img/plate-4.webp" width="1170" height="2532" alt="Frame four"></button>
+  <button class="plate" type="button" data-index="4" aria-label="Open image five"><img src="img/plate-5.webp" width="1170" height="2532" alt="Frame five"></button>
+</main>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <div class="stage">
+    <button class="lb-prev" type="button" aria-label="Previous">‹</button>
+    <img alt="">
+    <button class="lb-next" type="button" aria-label="Next">›</button>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const plates = [...document.querySelectorAll('.plate')];
+  const lb = document.getElementById('lb');
+  const img = lb.querySelector('img');
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + plates.length) % plates.length;
+    const src = plates[current].querySelector('img');
+    img.src = src.src;
+    img.alt = src.alt;
+  };
+
+  plates.forEach(p => p.addEventListener('click', () => {
+    show(Number(p.dataset.index));
+    lb.showModal();
+  }));
+
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+  });
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+  addEventListener('load', () => {
+    plates.forEach(p => { const i = new Image(); i.src = p.querySelector('img').src; });
+  });
+})();
+</script>
+</body>
+</html>
