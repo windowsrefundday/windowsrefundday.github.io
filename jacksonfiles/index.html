@@ -8,22 +8,33 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <style>
-  main.lock { justify-content: center; gap: 2.5rem; }
-  form { display: flex; flex-direction: column; align-items: center; gap: .85rem; width: min(22rem, 100%); }
-  label { font: 500 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8b8b8b; }
-  input {
-    width: 100%; padding: .85rem 1rem; border: 1px solid #2e2e2e; border-radius: .5rem;
-    background: #0d0d0d; color: #fff; font: inherit; text-align: center; letter-spacing: .08em;
+  /* photo as the page backdrop; the wordmark inverts against it */
+  html { background: #000 url('bg.jpg') center center / cover no-repeat fixed; }
+  body { background: transparent !important; color: #fff !important; }
+  main.lock { justify-content: center; gap: 2.75rem; }
+  .wordmark {
+    margin: 0; font-size: clamp(2.6rem, 9vw, 6.5rem); font-weight: 700; line-height: .95;
+    letter-spacing: -.05em; color: #fff; mix-blend-mode: difference; text-align: center;
   }
-  input:focus { outline: none; border-color: #6f6f6f; }
+  form {
+    display: flex; flex-direction: column; align-items: center; gap: .85rem; width: min(22rem, 100%);
+    padding: 1.5rem; border: 1px solid rgba(255,255,255,.28); border-radius: .9rem;
+    background: rgba(0,0,0,.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  label { font: 500 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #dcdcdc; }
+  input {
+    width: 100%; padding: .85rem 1rem; border: 1px solid rgba(255,255,255,.5); border-radius: .5rem;
+    background: #0a0a0a; color: #fff; font: inherit; text-align: center; letter-spacing: .08em;
+  }
+  input:focus { outline: 2px solid #fff; outline-offset: 2px; }
   button {
     width: 100%; padding: .85rem 1rem; border: 1px solid #fff; border-radius: .5rem;
     background: #fff; color: #000; font: inherit; font-weight: 600; cursor: pointer;
   }
-  button:disabled { opacity: .45; cursor: progress; }
-  #msg { min-height: 1.25rem; font-size: .85rem; color: #9a9a9a; letter-spacing: .02em; }
+  button:disabled { opacity: .5; cursor: progress; }
+  #msg { min-height: 1.25rem; font-size: .85rem; letter-spacing: .02em; color: #cfcfcf; }
   #msg[data-state="error"] { color: #e0655f; }
   @media (prefers-reduced-motion: no-preference) {
     form[data-shake] { animation: shake .34s ease-in-out; }
@@ -33,6 +44,7 @@
 </head>
 <body>
 <main class="lock">
+  <h1 class="wordmark">jacksonfiles</h1>
   <form id="gate" autocomplete="off">
     <label for="pass">passcode</label>
     <input id="pass" name="pass" type="password" spellcheck="false" autocapitalize="none" autofocus required aria-describedby="msg">
@@ -48,6 +60,12 @@
   const button = form.querySelector('button');
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   let payload;
+
+  // same treatment for the unlocked page: photo backdrop, text inverts against it
+  const BACKDROP = `<style>
+    html { background: #000 url('bg.jpg') center center / cover no-repeat fixed !important; }
+    body { background: transparent !important; color: #fff !important; mix-blend-mode: difference; }
+  </style>`;
 
   const load = async () => {
     if (payload) return payload;
@@ -74,8 +92,11 @@
     msg.textContent = 'checking\u2026';
     try {
       const html = await unlock(input.value);
+      const styled = html.includes('</head>')
+        ? html.replace('</head>', BACKDROP + '</head>')
+        : BACKDROP + html;
       document.open();
-      document.write(html);
+      document.write(styled);
       document.close();
     } catch (err) {
       msg.dataset.state = 'error';
