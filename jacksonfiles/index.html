@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jacksonfiles</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css?v=2">
+<style>
+  main.lock { justify-content: center; gap: 2.5rem; }
+  form { display: flex; flex-direction: column; align-items: center; gap: .85rem; width: min(22rem, 100%); }
+  label { font: 500 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #8b8b8b; }
+  input {
+    width: 100%; padding: .85rem 1rem; border: 1px solid #2e2e2e; border-radius: .5rem;
+    background: #0d0d0d; color: #fff; font: inherit; text-align: center; letter-spacing: .08em;
+  }
+  input:focus { outline: none; border-color: #6f6f6f; }
+  button {
+    width: 100%; padding: .85rem 1rem; border: 1px solid #fff; border-radius: .5rem;
+    background: #fff; color: #000; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: .45; cursor: progress; }
+  #msg { min-height: 1.25rem; font-size: .85rem; color: #9a9a9a; letter-spacing: .02em; }
+  #msg[data-state="error"] { color: #e0655f; }
+  @media (prefers-reduced-motion: no-preference) {
+    form[data-shake] { animation: shake .34s ease-in-out; }
+    @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  }
+</style>
+</head>
+<body>
+<main class="lock">
+  <form id="gate" autocomplete="off">
+    <label for="pass">passcode</label>
+    <input id="pass" name="pass" type="password" spellcheck="false" autocapitalize="none" autofocus required aria-describedby="msg">
+    <button type="submit">unlock</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('gate');
+  const input = document.getElementById('pass');
+  const msg = document.getElementById('msg');
+  const button = form.querySelector('button');
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let payload;
+
+  const load = async () => {
+    if (payload) return payload;
+    const r = await fetch('payload.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('payload ' + r.status);
+    return (payload = await r.json());
+  };
+
+  const unlock = async (passphrase) => {
+    const p = await load();
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(p.salt), iterations: p.iter, hash: 'SHA-256' },
+      material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
+    return new TextDecoder().decode(plain);
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!input.value) return;
+    button.disabled = true;
+    msg.dataset.state = '';
+    msg.textContent = 'checking\u2026';
+    try {
+      const html = await unlock(input.value);
+      document.open();
+      document.write(html);
+      document.close();
+    } catch (err) {
+      msg.dataset.state = 'error';
+      msg.textContent = 'wrong passcode';
+      input.value = '';
+      input.focus();
+      form.dataset.shake = '';
+      setTimeout(() => delete form.dataset.shake, 360);
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
