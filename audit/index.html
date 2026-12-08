@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Time-Back Audit · Joel Manuel</title>
+<meta name="claude:search" content="A one-page offer for a free Time-Back Audit for small businesses. The headline rotates through examples of busywork. Black background with serif type and text, call and email buttons.">
 <meta name="description" content="A free Time-Back Audit for small businesses in the Raleigh area. I time where your week goes and show you one way to get some of it back.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -74,12 +75,18 @@ h1 {
   color: var(--hi);
   text-wrap: balance;
 }
-.blank {
-  display: inline-block;
-  min-width: 4.2em;
-  border-bottom: 2px solid var(--hi);
-  transform: translateY(-0.12em);
+.rot {
+  display: grid;
+  margin-top: 0.08em;
+  padding-bottom: 0.12em;
+  border-bottom: 1px solid rgba(255, 248, 233, 0.35);
+  font-style: italic;
+  font-weight: 400;
+  contain: layout paint;
 }
+.rot > span { grid-area: 1 / 1; white-space: nowrap; will-change: transform, opacity, filter; }
+.rot i { display: inline-block; font-style: inherit; will-change: transform, opacity; }
+.rot .q { color: var(--dim); font-style: normal; }
 .lede { margin-top: 1.4rem; font-size: 1.2em; color: var(--ink); text-wrap: pretty; }
 
 section { margin-top: clamp(2.6rem, 7vh, 4rem); padding-top: clamp(1.6rem, 4vh, 2.2rem); border-top: 1px solid var(--rule); }
@@ -125,7 +132,8 @@ li b { color: var(--hi); font-weight: 600; }
 @media print {
   html, body { background: #fff; color: #000; }
   h1, h2, li b, a, .cta { color: #000; }
-  .blank { border-color: #000; }
+  .rot { border-color: #000; }
+  .rot > span + span { display: none; }
   .top, .colophon { display: none; }
 }
 </style>
@@ -139,7 +147,7 @@ li b { color: var(--hi); font-weight: 600; }
 
 <main>
   <p class="kicker">Time-Back Audit · Raleigh, NC</p>
-  <h1>How many hours a week go to <span class="blank" aria-label="blank"></span>?</h1>
+  <h1>How many hours a week go to <span class="rot" id="rot" aria-label="busywork"><span>busywork<span class="q">?</span></span></span></h1>
   <p class="lede">I’ll time it for free and show you one way to get some of that time back.</p>
 
   <section>
@@ -185,5 +193,54 @@ li b { color: var(--hi); font-weight: 600; }
 
 <footer class="colophon">designed by joel.</footer>
 
+<script>
+{
+  const words = ["busywork", "data entry", "invoices", "scheduling", "copy-pasting",
+    "chasing payments", "inventory", "spreadsheets", "follow-ups", "paperwork"];
+  const box = document.getElementById("rot");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ease = "cubic-bezier(.22,.8,.2,1)";
+  let i = 0, cur = box && box.firstElementChild;
+
+  function build(word) {
+    const w = document.createElement("span");
+    w.setAttribute("aria-hidden", "true");
+    [...word].forEach(ch => {
+      const c = document.createElement("i");
+      c.textContent = ch === " " ? " " : ch;
+      w.appendChild(c);
+    });
+    const q = document.createElement("span");
+    q.className = "q"; q.textContent = "?";
+    w.appendChild(q);
+    return w;
+  }
+
+  function step() {
+    if (document.hidden) return;
+    i = (i + 1) % words.length;
+    const next = build(words[i]);
+    box.appendChild(next);
+    box.setAttribute("aria-label", words[i]);
+    const old = cur; cur = next;
+    if (calm) {
+      old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }).finished.then(() => old.remove());
+      next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      return;
+    }
+    old.animate([
+      { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
+      { opacity: 0, transform: "translateY(-0.35em)", filter: "blur(8px)" }
+    ], { duration: 420, easing: ease, fill: "forwards" }).finished.then(() => old.remove());
+    next.animate([{ filter: "blur(8px)" }, { filter: "blur(0)" }],
+      { duration: 650, easing: ease, fill: "backwards" });
+    [...next.children].forEach((c, k) => c.animate([
+      { opacity: 0, transform: "translateY(0.45em)" },
+      { opacity: 1, transform: "translateY(0)" }
+    ], { duration: 560, delay: 120 + k * 28, easing: ease, fill: "backwards" }));
+  }
+  if (cur) setInterval(step, 2600);
+}
+</script>
 </body>
 </html>
