@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Time-Back Audit · Joel Manuel</title>
+<meta name="description" content="A free Time-Back Audit for small businesses in the Raleigh area. I time where your week goes and show you one way to get some of it back.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/EBGaramond.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/EBGaramond.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --ink: #ddd3c0;
+  --hi: #fff8e9;
+  --dim: rgba(221, 211, 192, 0.6);
+  --rule: rgba(221, 211, 192, 0.18);
+  --pad: clamp(1.35rem, 6vw, 3rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #000; }
+body {
+  background: #000;
+  color: var(--ink);
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  font-size: clamp(1.15rem, 1.1rem + 0.35vw, 1.35rem);
+  line-height: 1.5;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+::selection { background: #ddd3c0; color: #000; }
+a { color: var(--hi); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.6rem var(--pad) 0;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+}
+.top a { color: var(--ink); opacity: 0.72; text-decoration: none; padding: 0.7rem 0; min-height: 44px; display: inline-flex; align-items: center; transition: opacity 250ms ease, color 250ms ease; }
+.top a.who { color: var(--hi); opacity: 1; }
+.top a:hover, .top a:focus-visible { color: var(--hi); opacity: 1; text-decoration: underline; }
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 6rem) var(--pad) 3rem;
+}
+.kicker {
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1.1rem;
+}
+h1 {
+  font-size: clamp(2.3rem, 1.6rem + 3.6vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--hi);
+  text-wrap: balance;
+}
+.blank {
+  display: inline-block;
+  min-width: 4.2em;
+  border-bottom: 2px solid var(--hi);
+  transform: translateY(-0.12em);
+}
+.lede { margin-top: 1.4rem; font-size: 1.2em; color: var(--ink); text-wrap: pretty; }
+
+section { margin-top: clamp(2.6rem, 7vh, 4rem); padding-top: clamp(1.6rem, 4vh, 2.2rem); border-top: 1px solid var(--rule); }
+h2 {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--hi);
+  margin-bottom: 0.7rem;
+}
+p { text-wrap: pretty; }
+ul { list-style: none; }
+li { padding: 0.55rem 0 0.55rem 1.4em; position: relative; }
+li::before { content: "—"; position: absolute; left: 0; color: var(--dim); }
+li b { color: var(--hi); font-weight: 600; }
+
+.cta {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.85rem 1.5rem;
+  min-height: 44px;
+  border: 1px solid var(--hi);
+  color: var(--hi);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: background 250ms ease, color 250ms ease;
+}
+.cta:hover, .cta:focus-visible { background: var(--hi); color: #000; }
+.cta:focus-visible { outline: 1px solid var(--hi); outline-offset: 3px; }
+.small { margin-top: 1rem; color: var(--dim); }
+
+.colophon {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem var(--pad) 3rem;
+  text-align: center;
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: -0.015em;
+  color: rgba(221, 211, 192, 0.45);
+}
+@media print {
+  html, body { background: #fff; color: #000; }
+  h1, h2, li b, a, .cta { color: #000; }
+  .blank { border-color: #000; }
+  .top, .colophon { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="who" href="/">Joel Manuel</a>
+  <a href="/portfolio/">Portfolio</a>
+</header>
+
+<main>
+  <p class="kicker">Time-Back Audit · Raleigh, NC</p>
+  <h1>How many hours a week go to <span class="blank" aria-label="blank"></span>?</h1>
+  <p class="lede">I’ll time it for free and show you one way to get some of that time back.</p>
+
+  <section>
+    <h2>All I ask first: 10 minutes</h2>
+    <p>Tell me what eats your week. If nothing’s worth fixing, we’re done and you’ve lost 10 minutes.</p>
+  </section>
+
+  <section>
+    <h2>If you want to go further, you get</h2>
+    <ul>
+      <li><b>Your 3 biggest time sinks</b>, timed, in hours per week</li>
+      <li><b>One fix, built in front of you</b>, in a tool you already use or a low-cost one</li>
+      <li><b>A one-page plan</b> you keep, whatever you decide</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why it’s free</h2>
+    <p>I’m Joel, a high school student here in Raleigh who runs an AI club. I’m building a track record, so the first 3 businesses get this free. In return I’d like to share the before-and-after numbers (your name is optional) and get an honest review.</p>
+  </section>
+
+  <section>
+    <h2>What I won’t do</h2>
+    <ul>
+      <li>Ask for your passwords</li>
+      <li>Sell you anything</li>
+      <li>Record a screen without your OK, or keep recordings afterward</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Interested?</h2>
+    <p>Email me what eats your week, and I’ll set up a time that suits you.</p>
+    <a class="cta" href="mailto:joeljmanuel@gmail.com?subject=Time-Back%20Audit">Email Joel</a>
+    <p class="small">No pressure either way; it’s your call.</p>
+  </section>
+</main>
+
+<footer class="colophon">designed by joel.</footer>
+
+</body>
+</html>
