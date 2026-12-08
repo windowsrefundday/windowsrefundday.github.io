@@ -96,9 +96,9 @@ li { padding: 0.55rem 0 0.55rem 1.4em; position: relative; }
 li::before { content: "—"; position: absolute; left: 0; color: var(--dim); }
 li b { color: var(--hi); font-weight: 600; }
 
+.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.2rem; }
 .cta {
   display: inline-block;
-  margin-top: 1.2rem;
   padding: 0.85rem 1.5rem;
   min-height: 44px;
   border: 1px solid var(--hi);
@@ -172,9 +172,13 @@ li b { color: var(--hi); font-weight: 600; }
 
   <section>
     <h2>Interested?</h2>
-    <p>Email me what eats your week, and I’ll set up a time that suits you.</p>
-    <a class="cta" href="mailto:joeljmanuel@gmail.com?subject=Time-Back%20Audit">Email Joel</a>
-    <p class="small">joeljmanuel@gmail.com</p>
+    <p>Text, call or email me what eats your week, and I’ll set up a time that suits you.</p>
+    <div class="ctas">
+      <a class="cta" href="sms:+19192649147">Text Joel</a>
+      <a class="cta" href="tel:+19192649147">Call Joel</a>
+      <a class="cta" href="mailto:joeljmanuel@gmail.com?subject=Time-Back%20Audit">Email Joel</a>
+    </div>
+    <p class="small">(919) 264-9147 · joeljmanuel@gmail.com</p>
     <p class="small">No pressure either way; it’s your call.</p>
   </section>
 </main>
