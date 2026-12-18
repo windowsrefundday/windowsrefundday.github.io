@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://sid-gift-vault.joelmanuel1234.chatgpt.site; form-action 'none'; base-uri 'none'">
 <title>sid</title>
 <link rel="icon" href="data:,">
 <style>
@@ -16,7 +17,7 @@
   body { font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-align: center; }
   main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.75rem; padding: 3rem 1.5rem; }
   h1 { max-width: 13ch; font-size: clamp(2.7rem, 8vw, 6rem); font-weight: 700; line-height: .98; letter-spacing: -.055em; text-wrap: balance; }
-  form, #reward { display: flex; flex-direction: column; align-items: stretch; gap: .85rem; width: min(22rem, 100%); }
+  form, #reward, #waiting { display: flex; flex-direction: column; align-items: stretch; gap: .85rem; width: min(22rem, 100%); }
   label { font: 500 .8rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #333; }
   input { width: 100%; min-height: 3.5rem; padding: .85rem 1rem; border: 1px solid #000; border-radius: .5rem; color: #000; background: #fff; font: inherit; text-align: center; letter-spacing: .3em; }
   input:focus-visible,button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
@@ -25,8 +26,14 @@
   button:disabled { opacity: .5; cursor: progress; }
   #msg { min-height: 1.5rem; font-size: .9rem; color: #333; }
   #msg[data-state="error"] { color: #111; }
-  #reward[hidden],form[hidden],h1[hidden],#copy[hidden],#claim[hidden],#card[hidden] { display: none; }
+  [hidden] { display: none !important; }
   #reward { gap: 1.25rem; }
+  #waiting img {width:min(82vw,244px);height:auto;align-self:center;border:1px solid #111;border-radius:.5rem;padding:8px;}
+  #waiting h2 {font-size:1.55rem;letter-spacing:-.035em;line-height:1.15;}
+  #requestCode {font:600 1.2rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;}
+  #testMode {display:flex; flex-direction:column;gap:.5rem;}
+  a {color:black;text-underline-offset:.18em;}
+  #testMode input {letter-spacing:normal;}
   #reward h2 { font-size: 1.6rem; letter-spacing: -.035em; line-height: 1.2; }
   #card { font: 500 1rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; border: 1px solid #000; padding: 1rem; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
   @media (prefers-reduced-motion: no-preference) {
@@ -41,63 +48,89 @@
   <form id="gate" autocomplete="off">
     <label for="pass">passcode</label>
     <input id="pass" name="pass" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required spellcheck="false" autocapitalize="off" aria-describedby="msg">
+    <div id="testMode" hidden><p>Test mode. No real gift will be released.</p><label for="testKey">Admin key</label><input id="testKey" type="password" autocomplete="off"></div>
     <button type="submit">unlock</button>
     <p id="msg" role="status" aria-live="polite"></p>
   </form>
+  <section id="waiting" hidden>
+    <h2>Joel needs to approve.</h2>
+    <p>Show this QR code to Joel.</p>
+    <img id="approvalQR" alt="Scan to approve the request">
+    <p id="requestCode"></p><p id="timeLeft"></p>
+    <p id="waitStatus" role="status" aria-live="polite">Waiting for approval…</p>
+    <a id="testOpen" hidden target="_blank" rel="noopener noreferrer">Open approval on this device (test)</a>
+    <button id="restart" type="button" hidden>Start again</button>
+  </section>
   <section id="reward" hidden aria-live="polite">
     <h2 id="greeting" tabindex="-1">Merry Christmas.</h2>
     <p id="description">Your Amazon gift card:</p>
     <div id="card" hidden></div>
-    <button id="claim" type="button" hidden>Claim your Amazon gift card</button>
+    <button id="claim" type="button">Claim your Amazon gift card</button>
+    <p id="claimStatus" role="status" aria-live="polite"></p>
     <button id="copy" type="button" hidden>copy gift card</button>
   </section>
 </main>
 <script>
 (() => {
-  const form=document.getElementById('gate'), input=document.getElementById('pass'), msg=document.getElementById('msg'), button=form.querySelector('button'), headline=document.getElementById('headline'), reward=document.getElementById('reward'), card=document.getElementById('card'), copy=document.getElementById('copy'), claim=document.getElementById('claim');
-  let giftLink = null;
-  function amazonGiftURL(value) {
-    try {
-      const url = new URL(value);
-      return url.protocol==='https:' && url.hostname==='www.amazon.com' && !url.port && !url.username && !url.password && /^\/g\/[a-zA-Z0-9]+\/?$/.test(url.pathname) ? url.href : null;
-    } catch { return null; }
+  const $=id=>document.getElementById(id);
+  const form=$('gate'),input=$('pass'),msg=$('msg'),button=form.querySelector('button'),headline=$('headline'),waiting=$('waiting'),reward=$('reward'),card=$('card'),copy=$('copy'),claim=$('claim'),waitStatus=$('waitStatus');
+  const vault='https://sid-gift-vault.joelmanuel1234.chatgpt.site';
+  const test=new URLSearchParams(location.search).get('test')==='1';
+  if(test){$('testMode').hidden=false;$('testKey').required=true;}
+  let session=null,poll=null,giftLink=null,busy=false;
+  async function api(path,data){
+    const r=await fetch(vault+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',credentials:'omit'});
+    const result=await r.json();
+    if(!r.ok)throw Error(result.error||'Request failed');
+    return result;
   }
-  const endpoint='https://sid-gift-vault.joelmanuel1234.chatgpt.site/api/unlock';
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();
-    if(!form.reportValidity()) return;
-    button.disabled=true; msg.dataset.state=''; msg.textContent='checking…';
-    const pin=input.value; input.value='';
-    try {
-      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin}),cache:'no-store',credentials:'omit'});
-      if(!response.ok){
-        msg.dataset.state='error';
-        msg.textContent=response.status===401?'wrong passcode':response.status===429?'too many attempts. ask Joel to reset the lock.':'could not connect. try again.';
-        if(response.status===401){form.dataset.shake='';setTimeout(()=>delete form.dataset.shake,360);input.focus();}
-        return;
-      }
-      const data=await response.json();
-      if(data.ok!==true||typeof data.card!=='string') throw Error('invalid response');
-      headline.textContent='Ta-da!';
-      form.hidden=true; reward.hidden=false;
-      if(data.card){
-        giftLink=amazonGiftURL(data.card);
-        if(giftLink){document.getElementById('description').hidden=true;claim.hidden=false;}
-        else{card.textContent=data.card;card.hidden=false;copy.hidden=false;}
-      }else{
-        document.getElementById('description').textContent='Your gift is not set up yet.';
-      }
-      document.getElementById('greeting').focus();
-    }catch{msg.dataset.state='error';msg.textContent='could not connect. try again.'}
+  function amazonGiftURL(value){try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='www.amazon.com'&&!url.port&&!url.username&&!url.password&&/^\/g\/[a-zA-Z0-9]+\/?$/.test(url.pathname)?url.href:null;}catch{return null;}}
+  function stop(){if(poll!==null){clearInterval(poll);poll=null;}}
+  function expired(text){stop();waitStatus.textContent=text; $('restart').hidden=false; $('approvalQR').hidden=true;$('testOpen').hidden=true;session=null;}
+  function tickTime(){const sec=Math.max(0,Math.ceil((session.expires-Date.now())/1000));$('timeLeft').textContent=sec+'s remaining';return sec;}
+  async function check(){
+    if(!session||busy)return;
+    if(!tickTime()){expired('Request expired. Start again.');return;}
+    busy=true;
+    try{
+      const result=await api('status',{id:session.id,secret:session.secret});
+      if(!session)return;
+      if(result.state==='approved'){stop();waiting.hidden=true;headline.textContent='Ta-da!';reward.hidden=false;claim.textContent=test?'Test claim':'Claim your Amazon gift card';$('description').textContent=test?'Test approval received.':'Merry Christmas!';$('greeting').focus();}
+    }catch(e){if(/expired|invalid session|already claimed/i.test(e.message))expired(e.message);else waitStatus.textContent='Waiting for approval… (reconnecting)';}
+    finally{busy=false;}
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(!form.reportValidity())return;
+    button.disabled=true;msg.textContent='checking…';
+    const pin=input.value;input.value='';
+    const key=$('testKey').value;$('testKey').value='';
+    try{
+      const r=await api('unlock',test?{pin,test:true,token:key}:{pin});
+      if(!r.ok||typeof r.id!=='string'||typeof r.secret!=='string'||!Number.isFinite(r.expires)||!r.qr.startsWith('data:image/svg+xml;base64,'))throw Error('Invalid response');
+      session={id:r.id,secret:r.secret,expires:r.expires};form.hidden=true;waiting.hidden=false;headline.textContent=test?'Testing.':'Almost there.';
+      $('approvalQR').src=r.qr;$('requestCode').textContent=r.id.slice(0,6).toUpperCase();
+      if(test){$('testOpen').href=vault+'/approve#'+r.id;$('testOpen').hidden=false;}
+      tickTime();poll=setInterval(check,1500);check();
+    }catch(e){msg.textContent=e.message||'Could not connect. Try again.';form.dataset.shake='';setTimeout(()=>delete form.dataset.shake,360);input.focus();}
     finally{button.disabled=false;}
   });
-  claim.addEventListener('click',()=>{if(giftLink) window.location.assign(giftLink);});
-  window.addEventListener('pagehide',()=>{giftLink=null;card.textContent='';});
-  window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload();});
-  copy.addEventListener('click',async()=>{
-    try { await navigator.clipboard.writeText(card.textContent);copy.textContent='copied'; }
-    catch { copy.textContent='select the code to copy'; }
+  $('restart').addEventListener('click',()=>location.reload());
+  claim.addEventListener('click',async()=>{
+    if(!session)return;claim.disabled=true;$('claimStatus').textContent='checking…';
+    try{
+      const r=await api('claim',{id:session.id,secret:session.secret});
+      if(!r.ok||typeof r.card!=='string')throw Error('Invalid response');
+      if(r.test){$('description').textContent='Test successful. The real gift was not released.';claim.hidden=true;$('claimStatus').textContent='';session=null;return;}
+      if(!r.card){$('claimStatus').textContent='Gift not configured. Ask Joel.';return;}
+      giftLink=amazonGiftURL(r.card);
+      if(giftLink){$('claimStatus').textContent='';window.location.assign(giftLink);}
+      else {card.textContent=r.card;card.hidden=false;copy.hidden=false;claim.hidden=true;$('claimStatus').textContent='';}
+    }catch(e){$('claimStatus').textContent=e.message||'Could not claim gift.';}
+    finally{claim.disabled=false;}
   });
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(card.textContent);copy.textContent='copied';}catch{copy.textContent='select the code to copy';}});
+  window.addEventListener('pagehide',()=>{stop();session=null;giftLink=null;card.textContent='';});
+  window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});
 })();
 </script>
 </body>
