@@ -55,13 +55,13 @@
 <body>
 <main>
   <section id="game" aria-labelledby="gameTitle">
-    <h2 id="gameTitle" tabindex="-1">Beat the bot.</h2>
-    <p id="gameHint">Win a game of tic-tac-toe to continue.</p>
+    <h2 id="gameTitle" tabindex="-1">No $20?</h2>
+    <p id="gameHint">Fine. Beat me in tic-tac-toe and we’re good.</p>
     <div id="board" role="group" aria-label="Tic-tac-toe board"></div>
     <p id="gameStatus" role="status" aria-live="polite">Your turn. You're X.</p>
     <button id="gameNext" type="button" hidden>Try again</button>
   </section>
-  <h1 id="headline" hidden>Give me my $20 for the passcode.</h1>
+  <h1 id="headline" hidden>Fine. You win. Merry Christmas.</h1>
   <form id="gate" autocomplete="off" hidden>
     <label for="pass">passcode</label>
     <input id="pass" name="pass" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required spellcheck="false" autocapitalize="off" aria-describedby="msg">
@@ -116,7 +116,7 @@
   function endGame(result,line){
     finished=true;thinking=false;won=result==='win';
     render(line);
-    gameStatus.textContent=result==='win'?'You win. Finally.':result==='draw'?'A draw. Try again.':'Bot wins.';
+    gameStatus.textContent=result==='win'?'You win. We’re good.':result==='draw'?'A draw. Try again.':'Bot wins.';
     gameNext.textContent=won?'Continue':'Try again';
     gameNext.hidden=false;
     gameNext.focus();
@@ -137,15 +137,21 @@
   function play(i){
     if(finished||thinking||board[i])return;
     board[i]='X';turns++;
-    // The first two rounds cannot be won: on turn three the bot steals a line.
-    if(round<=2&&turns===3){
-      thinking=true;render();gameStatus.textContent='Bot is thinking…';
-      setTimeout(()=>{
-        const line=winning(board,'X')||lines.slice().sort((a,b)=>b.filter(i=>board[i]==='O').length-a.filter(i=>board[i]==='O').length||b.filter(i=>board[i]==='X').length-a.filter(i=>board[i]==='X').length)[0];
-        line.forEach(i=>board[i]='O');
-        endGame('loss',line);
-        gameStatus.textContent=round===1?'Bot wins. Skill issue.':'Bot wins. Completely fair.';
-      },550);
+    if(round===2 && turns===1){
+      thinking=true;render();gameStatus.textContent='My turn.';
+      const line=lines.find(row=>!row.includes(i));
+      line.forEach((j,k)=>setTimeout(()=>{
+        board[j]='O';render();
+        if(k===2){endGame('loss',line);gameStatus.textContent='Bot wins. Completely fair.';}
+        else gameStatus.textContent='Still my turn.';
+      },450+350*k));
+      return;
+    }
+    if(round===1 && turns===3){
+      thinking=true;render();gameStatus.textContent='Nice X. Mine now.';
+      const line=lines.find(row=>row.includes(i)&&row.some(j=>board[j]==='O'))||lines.find(row=>row.includes(i));
+      setTimeout(()=>{board[i]='O';render();},450);
+      setTimeout(()=>{line.forEach(j=>board[j]='O');endGame('loss',line);gameStatus.textContent='Bot wins. Skill issue.';},1000);
       return;
     }
     const playerLine=winning(board,'X');
