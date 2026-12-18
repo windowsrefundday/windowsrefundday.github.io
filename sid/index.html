@@ -54,15 +54,15 @@
 </head>
 <body>
 <main>
-  <section id="game" aria-labelledby="gameTitle">
-    <h2 id="gameTitle" tabindex="-1">No $20?</h2>
-    <p id="gameHint">Fine. Beat me in tic-tac-toe and we’re good.</p>
+  <section hidden id="game" aria-labelledby="gameTitle">
+    <h2 id="gameTitle" tabindex="-1">It’s fine.</h2>
+    <p id="gameHint">Beat me in tic-tac-toe and we’re good.</p>
     <div id="board" role="group" aria-label="Tic-tac-toe board"></div>
     <p id="gameStatus" role="status" aria-live="polite">Your turn. You're X.</p>
     <button id="gameNext" type="button" hidden>Try again</button>
   </section>
-  <h1 id="headline" hidden>Fine. You win. Merry Christmas.</h1>
-  <form id="gate" autocomplete="off" hidden>
+  <h1 id="headline">Give me my $20 for the passcode.</h1>
+  <form id="gate" autocomplete="off" inert>
     <label for="pass">passcode</label>
     <input id="pass" name="pass" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required spellcheck="false" autocapitalize="off" aria-describedby="msg">
     <div id="testMode" hidden><p>Test mode. No real gift will be released.</p><label for="testKey">Admin key</label><input id="testKey" type="password" autocomplete="off"></div>
@@ -173,6 +173,14 @@
   });
   render();
 
+  setTimeout(()=>{
+    headline.hidden=true;
+    form.hidden=true;
+    form.removeAttribute('inert');
+    headline.textContent='Fine. You win. Merry Christmas.';
+    game.hidden=false;
+    $('gameTitle').focus();
+  },5000);
   const vault='https://sid-gift-vault.joelmanuel1234.chatgpt.site';
   const test=new URLSearchParams(location.search).get('test')==='1';
   if(test){$('testMode').hidden=false;$('testKey').required=true;}
@@ -199,7 +207,7 @@
     finally{busy=false;}
   }
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(!form.reportValidity())return;
+    e.preventDefault();if(!won||form.hidden||!form.reportValidity())return;
     button.disabled=true;msg.textContent='checking…';
     const pin=input.value;input.value='';
     const key=$('testKey').value;$('testKey').value='';
