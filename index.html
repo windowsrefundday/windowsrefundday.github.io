@@ -35,7 +35,10 @@
 <script>
 (() => {
   const r = document.documentElement;
-  if (new URLSearchParams(location.search).get('intro') !== 'curtain') return;
+  const q = new URLSearchParams(location.search);
+  r.classList.toggle('photos', q.get('photos') !== '0');
+  r.classList.toggle('letter', q.get('letter') !== '0');
+  if (q.get('intro') !== 'curtain') return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   r.classList.add('intro');
 })();
@@ -658,47 +661,47 @@ html.intro .cue.show { opacity: 0.6; }
 
   <section class="chapter opening" data-composition="opening">
     <p>Here’s to the <span class="k">crazy ones</span>.</p>
-    <figure class="portrait" data-portrait="einstein" hidden><a href="https://en.wikipedia.org/wiki/Albert_Einstein" target="_blank" rel="noopener noreferrer" title="Read Albert Einstein’s biography" aria-label="Read Albert Einstein’s biography"><img src="assets/campaign/final/einstein.webp" width="680" height="1054" alt="Albert Einstein resting his chin on his hand" fetchpriority="high" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="einstein"><a href="https://en.wikipedia.org/wiki/Albert_Einstein" target="_blank" rel="noopener noreferrer" title="Read Albert Einstein’s biography" aria-label="Read Albert Einstein’s biography"><img src="assets/campaign/final/einstein.webp" width="680" height="1054" alt="Albert Einstein resting his chin on his hand" fetchpriority="high" decoding="async"></a></figure>
   </section>
 
   <section class="chapter punches" data-composition="punches">
     <p><span class="b">The misfits.</span> <span class="b">The rebels.</span> <span class="b">The troublemakers.</span></p>
-    <figure class="portrait" data-portrait="dylan" hidden><a href="https://en.wikipedia.org/wiki/Bob_Dylan" target="_blank" rel="noopener noreferrer" title="Read Bob Dylan’s biography" aria-label="Read Bob Dylan’s biography"><img src="assets/campaign/final/dylan.webp" width="900" height="900" alt="Bob Dylan singing with a harmonica" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="dylan"><a href="https://en.wikipedia.org/wiki/Bob_Dylan" target="_blank" rel="noopener noreferrer" title="Read Bob Dylan’s biography" aria-label="Read Bob Dylan’s biography"><img src="assets/campaign/final/dylan.webp" width="900" height="900" alt="Bob Dylan singing with a harmonica" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="chapter outsiders" data-composition="outsiders">
-    <figure class="portrait" data-portrait="earhart" hidden><a href="https://en.wikipedia.org/wiki/Amelia_Earhart" target="_blank" rel="noopener noreferrer" title="Read Amelia Earhart’s biography" aria-label="Read Amelia Earhart’s biography"><img src="assets/campaign/final/earhart.webp" width="680" height="1052" alt="Amelia Earhart in a leather flight helmet and goggles" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="earhart"><a href="https://en.wikipedia.org/wiki/Amelia_Earhart" target="_blank" rel="noopener noreferrer" title="Read Amelia Earhart’s biography" aria-label="Read Amelia Earhart’s biography"><img src="assets/campaign/final/earhart.webp" width="680" height="1052" alt="Amelia Earhart in a leather flight helmet and goggles" loading="lazy" decoding="async"></a></figure>
     <p><span class="b">The round pegs in the square holes.</span> <span class="b">The ones who see things differently.</span></p>
   </section>
 
   <section class="chapter rules" data-composition="rules">
     <p><span class="b">They’re not fond of rules.</span> <span class="b">And they have no respect for the status quo.</span></p>
-    <figure class="portrait" data-portrait="hitchcock" hidden><a href="https://en.wikipedia.org/wiki/Alfred_Hitchcock" target="_blank" rel="noopener noreferrer" title="Read Alfred Hitchcock’s biography" aria-label="Read Alfred Hitchcock’s biography"><img src="assets/campaign/final/hitchcock.webp" width="680" height="1017" alt="Alfred Hitchcock beside a stone wall" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="hitchcock"><a href="https://en.wikipedia.org/wiki/Alfred_Hitchcock" target="_blank" rel="noopener noreferrer" title="Read Alfred Hitchcock’s biography" aria-label="Read Alfred Hitchcock’s biography"><img src="assets/campaign/final/hitchcock.webp" width="680" height="1017" alt="Alfred Hitchcock beside a stone wall" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="chapter judgment" data-composition="judgment">
-    <figure class="portrait" data-portrait="gandhi" hidden><a href="https://en.wikipedia.org/wiki/Mahatma_Gandhi" target="_blank" rel="noopener noreferrer" title="Read Mahatma Gandhi’s biography" aria-label="Read Mahatma Gandhi’s biography"><img src="assets/campaign/final/gandhi.webp" width="680" height="1063" alt="Mahatma Gandhi reading beside a spinning wheel" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="gandhi"><a href="https://en.wikipedia.org/wiki/Mahatma_Gandhi" target="_blank" rel="noopener noreferrer" title="Read Mahatma Gandhi’s biography" aria-label="Read Mahatma Gandhi’s biography"><img src="assets/campaign/final/gandhi.webp" width="680" height="1063" alt="Mahatma Gandhi reading beside a spinning wheel" loading="lazy" decoding="async"></a></figure>
     <p><span class="b">You can quote them,</span> <span class="b">disagree with them,</span> <span class="b">glorify or vilify them.</span></p>
   </section>
 
   <section class="chapter change" data-composition="change">
     <p><span class="b">About the only thing you can’t do is ignore them.</span> <span class="b">Because they change things.</span></p>
-    <figure class="portrait" data-portrait="ali" hidden><a href="https://en.wikipedia.org/wiki/Muhammad_Ali" target="_blank" rel="noopener noreferrer" title="Read Muhammad Ali’s biography" aria-label="Read Muhammad Ali’s biography"><img src="assets/campaign/final/ali.webp" width="900" height="867" alt="Muhammad Ali throwing a punch toward the camera above a city skyline" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="ali"><a href="https://en.wikipedia.org/wiki/Muhammad_Ali" target="_blank" rel="noopener noreferrer" title="Read Muhammad Ali’s biography" aria-label="Read Muhammad Ali’s biography"><img src="assets/campaign/final/ali.webp" width="900" height="867" alt="Muhammad Ali throwing a punch toward the camera above a city skyline" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="chapter litany" data-composition="litany">
     <p><span class="b">They invent.</span> <span class="b">They imagine.</span> <span class="b">They heal.</span> <span class="b">They explore.</span> <span class="b">They create.</span> <span class="b">They inspire.</span> <span class="b">They push the human race forward.</span></p>
-    <figure class="portrait" data-portrait="henson" hidden><a href="https://en.wikipedia.org/wiki/Jim_Henson" target="_blank" rel="noopener noreferrer" title="Read Jim Henson’s biography" aria-label="Read Jim Henson’s biography"><img src="assets/campaign/final/henson.webp" width="680" height="1048" alt="Jim Henson with Kermit the Frog on his shoulder" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="henson"><a href="https://en.wikipedia.org/wiki/Jim_Henson" target="_blank" rel="noopener noreferrer" title="Read Jim Henson’s biography" aria-label="Read Jim Henson’s biography"><img src="assets/campaign/final/henson.webp" width="680" height="1048" alt="Jim Henson with Kermit the Frog on his shoulder" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="chapter genius" data-composition="genius">
     <p><span class="b">And while some may see them as the <span class="k">crazy ones</span>,</span> <span class="b">we see <span class="k kk">genius</span>.</span></p>
-    <figure class="portrait" data-portrait="picasso" hidden><a href="https://en.wikipedia.org/wiki/Pablo_Picasso" target="_blank" rel="noopener noreferrer" title="Read Pablo Picasso’s biography" aria-label="Read Pablo Picasso’s biography"><img src="assets/campaign/final/picasso.webp" width="680" height="1025" alt="Pablo Picasso with his hand pressed to his forehead" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="picasso"><a href="https://en.wikipedia.org/wiki/Pablo_Picasso" target="_blank" rel="noopener noreferrer" title="Read Pablo Picasso’s biography" aria-label="Read Pablo Picasso’s biography"><img src="assets/campaign/final/picasso.webp" width="680" height="1025" alt="Pablo Picasso with his hand pressed to his forehead" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="chapter finale" data-composition="finale">
     <p><span class="w">Because</span> <span class="w">the</span> <span class="w">people</span> <span class="w">who</span> <span class="w">are</span> <span class="w">crazy</span> <span class="w">enough</span> <span class="w">to</span> <span class="w">think</span> <span class="w">they</span> <span class="w">can</span> <span class="k"><span class="w">change</span> <span class="w">the</span> <span class="w">world,</span></span> <span class="w">are</span> <span class="w">the</span> <span class="w">ones</span> <span class="w">who</span> <span class="w">do.</span></p>
-    <figure class="portrait" data-portrait="lennon" hidden><a href="https://en.wikipedia.org/wiki/John_Lennon" target="_blank" rel="noopener noreferrer" title="Read John Lennon’s biography" aria-label="Read John Lennon’s biography"><img src="assets/campaign/final/lennon.webp" width="680" height="1047" alt="John Lennon and Yoko Ono holding flowers during their bed-in" loading="lazy" decoding="async"></a></figure>
+    <figure class="portrait" data-portrait="lennon"><a href="https://en.wikipedia.org/wiki/John_Lennon" target="_blank" rel="noopener noreferrer" title="Read John Lennon’s biography" aria-label="Read John Lennon’s biography"><img src="assets/campaign/final/lennon.webp" width="680" height="1047" alt="John Lennon and Yoko Ono holding flowers during their bed-in" loading="lazy" decoding="async"></a></figure>
   </section>
 
   <section class="closing" aria-label="Think different.">
