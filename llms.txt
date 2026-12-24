@@ -20,7 +20,7 @@
 ## Other Pages & Profiles
 
 - [Think different.](https://joelmanuel.me/think-different/): A scrollable reading of the extended Think Different poem.
-- [Pounce Foundation](https://joelmanuel.me/opencat-foundation/)
+- [Pounce Foundation](https://joelmanuel.me/pounce-foundation/)
 - [Poster Tiler](https://joelmanuel.me/poster-tiler/): Free in-browser poster tiling tool (Rust + WebAssembly).
 - [Synaptic](https://joelmanuel.me/synaptic/)
 - [GitHub](https://github.com/windowsrefundday)
