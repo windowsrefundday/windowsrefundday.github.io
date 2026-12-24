@@ -13,14 +13,14 @@
 ## Featured Projects
 
 - [Peel](https://joelmanuel.me/peel/): Service-tag barcode scan to verified HP/Lenovo warranty lookup and thermal label printing on a TSC MB341, built during a Summer 2026 Durham VA IT internship (cut average labeling time from 52.6 s to 14.9 s in a small on-site test).
-- [OpenCat](https://joelmanuel.me/opencat/): Native macOS keyboard navigation app in Swift 6 and AppKit that labels clickable controls with short accessibility hint badges (Alpha).
+- [Pounce](https://joelmanuel.me/pounce/): Native macOS keyboard navigation app in Swift 6 and AppKit that labels clickable controls with short accessibility hint badges (Alpha).
 - [Horizon in one HTML file](https://joelmanuel.me/horizon/): Single-file packaging and offline JSPI/IndexedDB build pipeline for the Rust/WebAssembly/WebGPU Horizon Minecraft client.
 - [MatterHub](https://joelmanuel.me/matterhub/): AI smart home system and Raspberry Pi kiosk platform for TiE Young Entrepreneurs NC, running a custom Linux-based operating system, Home Assistant APIs, and the experimental Hey Matter assistant.
 
 ## Other Pages & Profiles
 
 - [Think different.](https://joelmanuel.me/think-different/): A scrollable reading of the extended Think Different poem.
-- [OpenCat Foundation](https://joelmanuel.me/opencat-foundation/)
+- [Pounce Foundation](https://joelmanuel.me/opencat-foundation/)
 - [Poster Tiler](https://joelmanuel.me/poster-tiler/): Free in-browser poster tiling tool (Rust + WebAssembly).
 - [Synaptic](https://joelmanuel.me/synaptic/)
 - [GitHub](https://github.com/windowsrefundday)
